@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Navigation } from './components/Navigation';
 import { HeroSection } from './components/HeroSection';
-import { AboutSection } from './components/AboutSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsSection } from './components/SkillsSection';
@@ -21,13 +20,20 @@ function App() {
   const [isChatOpen, setIsChatOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-[#050505] text-white">
       <Navigation activeSection={activeSection} setActiveSection={setActiveSection} />
-      <div id="home"><HeroSection /></div>
-      <div id="about"><AboutSection /></div>
-      <div id="experience"><ExperienceSection experiences={experiencesData} /></div>
+      <div id="home">
+        <HeroSection
+          stats={{
+            projects: projectsData.length,
+            certifications: certificationsData.length,
+            roles: experiencesData.length,
+          }}
+        />
+      </div>
       <div id="projects"><ProjectsSection projects={projectsData} /></div>
-      <div id="skills"><SkillsSection skills={skillsData} /></div>
+      <div id="about"><SkillsSection skills={skillsData} /></div>
+      <div id="experience"><ExperienceSection experiences={experiencesData} /></div>
       <div id="certifications"><CertificationsSection certifications={certificationsData} /></div>
       <div id="contact"><ContactSection /></div>
       <Footer />

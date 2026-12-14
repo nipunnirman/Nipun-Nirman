@@ -1,62 +1,50 @@
 import React from 'react';
-import { Briefcase, Calendar, MapPin, Sparkles } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 
-export const ExperienceCard = ({ experience }) => (
-  <div className="glow-box">
-    <div className="glow-box-content p-6 md:p-8">
-      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-4">
-        <div>
-          <h3 className="text-xl md:text-2xl font-bold text-[#34c3eb]">{experience.role}</h3>
-          <div className="flex flex-wrap items-center gap-3 text-gray-300 font-medium mt-1">
-            <span className="flex items-center gap-1.5 text-white">
-              <Briefcase size={16} className="text-[#34c3eb]" />
-              {experience.company}
-            </span>
-            {experience.location && (
-              <span className="flex items-center gap-1 text-gray-400 text-sm">
-                <MapPin size={14} className="text-[#34c3eb]" />
-                {experience.location}
-              </span>
-            )}
-          </div>
-        </div>
-        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#34c3eb]/10 border border-[#34c3eb]/40 text-[#34c3eb] text-xs font-semibold self-start">
-          <Calendar size={13} />
-          <span>{experience.period}</span>
-        </div>
-      </div>
+export const ExperienceCard = ({ experience, index }) => (
+  <article className="grid md:grid-cols-[120px_1fr_auto] gap-6 py-10 border-b border-white/10 last:border-0">
+    <span className="font-display text-6xl text-brand leading-none">{String(index + 1).padStart(2, '0')}</span>
 
-      <p className="text-gray-400 mb-5 leading-relaxed">{experience.description}</p>
-
-      <div className="mb-6 space-y-2">
-        {experience.highlights.map((highlight, i) => (
-          <div key={i} className="flex items-start gap-2.5">
-            <div className="w-1.5 h-1.5 rounded-full bg-[#34c3eb] mt-2 flex-shrink-0"></div>
-            <span className="text-sm text-gray-300 leading-relaxed">{highlight}</span>
-          </div>
-        ))}
-      </div>
-
-      <div className="flex flex-wrap gap-2 pt-3 border-t border-gray-800">
-        {experience.tech.map((tech, i) => (
-          <span key={i} className="text-xs px-3 py-1 rounded-full skill-tag">
-            {tech}
+    <div>
+      <h3 className="font-display uppercase text-3xl md:text-4xl leading-tight">{experience.role}</h3>
+      <p className="mt-2 text-sm text-neutral-300 flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span className="font-semibold uppercase tracking-wide">{experience.company}</span>
+        {experience.location && (
+          <span className="flex items-center gap-1 text-neutral-500">
+            <MapPin size={13} className="text-brand" /> {experience.location}
           </span>
+        )}
+      </p>
+      <p className="mt-5 text-neutral-400 leading-relaxed max-w-3xl">{experience.description}</p>
+      <ul className="mt-5 space-y-2 max-w-3xl">
+        {experience.highlights.map((h, i) => (
+          <li key={i} className="text-sm text-neutral-300 leading-relaxed flex gap-3">
+            <span className="text-brand">—</span>
+            <span>{h}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-6 flex flex-wrap gap-2">
+        {experience.tech.map((t) => (
+          <span key={t} className="chip">{t}</span>
         ))}
       </div>
     </div>
-  </div>
+
+    <span className="eyebrow text-brand md:text-right whitespace-nowrap">{experience.period}</span>
+  </article>
 );
 
 export const ExperienceSection = ({ experiences }) => (
-  <section className="py-20 px-6 bg-black">
-    <div className="max-w-6xl mx-auto">
-      <h2 className="text-4xl font-bold mb-12 text-center cyber-text">Work Experience</h2>
-      <div className="space-y-6">
-        {experiences.map((exp, idx) => (
-          <ExperienceCard key={idx} experience={exp} />
-        ))}
+  <section className="py-20 lg:py-24 px-6 lg:px-10 border-t border-white/5">
+    <div className="max-w-7xl mx-auto">
+      <div className="flex items-center gap-6 mb-4">
+        <h2 className="section-title whitespace-nowrap">Work Experience</h2>
+        <span className="flex-1 h-px bg-white/10" />
       </div>
+      {experiences.map((exp, idx) => (
+        <ExperienceCard key={idx} experience={exp} index={idx} />
+      ))}
     </div>
   </section>
 );

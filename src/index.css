@@ -1,53 +1,101 @@
 @import "tailwindcss";
 
-@keyframes borderLight {
-  0% { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
-  25% { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
-  50% { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); }
-  75% { clip-path: polygon(100% 100%, 100% 100%, 0 100%, 0 100%); }
-  100% { clip-path: polygon(0 100%, 0 100%, 0 0, 0 0); }
+@theme {
+  --color-brand: #e1222f;
+  --color-brand-dark: #8f0f18;
+  --color-ink: #0a0a0a;
+  --color-panel: #111111;
+  --font-display: "Anton", "Bebas Neue", Impact, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Mrs Saint Delafield", "Great Vibes", cursive;
 }
 
-.glow-box {
-  position: relative;
-  background: #0a0a0a;
-  border-radius: 12px;
-  padding: 1px;
+html { scroll-behavior: smooth; }
+body {
+  background: #050505;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--color-brand); color: #fff; }
+
+/* Small uppercase label used across sections */
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-.glow-box::before {
-  content: '';
+/* Section titles: "SELECTED PROJECTS ———— VIEW ALL →" */
+.section-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Giant background word in the hero */
+.hero-word {
+  font-family: var(--font-display);
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+  background: linear-gradient(180deg, #e1222f 0%, #b3121d 55%, rgba(120, 8, 16, 0.15) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(60% 55% at 55% 45%, rgba(225, 34, 47, 0.35), transparent 70%),
+    radial-gradient(40% 40% at 50% 100%, rgba(225, 34, 47, 0.18), transparent 70%);
+}
+
+.grain::after {
+  content: "";
   position: absolute;
   inset: 0;
-  border-radius: 12px;
-  padding: 2px;
-  background: linear-gradient(90deg, #34c3eb, #34c3eb);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: borderLight 3s linear infinite;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
-.glow-box-content {
-  position: relative;
-  background: #0a0a0a;
-  border-radius: 11px;
-  height: 100%;
-  z-index: 1;
+/* Skill chip, square-cornered like the reference */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #d4d4d4;
+  border: 1px solid #2a2a2a;
+  border-radius: 4px;
+  background: #0d0d0d;
+  transition: border-color .2s, color .2s;
+}
+.chip:hover { border-color: var(--color-brand); color: #fff; }
+
+/* Project cover */
+.cover {
+  background:
+    radial-gradient(80% 90% at 85% 20%, rgba(225, 34, 47, 0.45), transparent 60%),
+    linear-gradient(135deg, #161616, #0a0a0a);
+}
+.cover-num {
+  font-family: var(--font-display);
+  line-height: .8;
+  -webkit-text-stroke: 1px rgba(255,255,255,.18);
+  color: transparent;
 }
 
-.cyber-text {
-  text-shadow: 0 0 10px #34c3eb, 0 0 20px #34c3eb;
-}
+/* Kept for the chat window */
+.glow-box { position: relative; background: #0a0a0a; border-radius: 10px; border: 1px solid #2a2a2a; box-shadow: 0 30px 80px -20px rgba(225,34,47,.35); }
+.glow-box-content { position: relative; background: #0a0a0a; border-radius: 10px; height: 100%; }
 
-.skill-tag {
-  background: rgba(52, 195, 235, 0.1);
-  border: 1px solid rgba(52, 195, 235, 0.3);
-  transition: all 0.3s ease;
-}
-
-.skill-tag:hover {
-  background: rgba(52, 195, 235, 0.2);
-  border-color: #34c3eb;
-  box-shadow: 0 0 15px rgba(52, 195, 235, 0.5);
-}
+.reveal { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.reveal-2 { animation-delay: .12s; }
+.reveal-3 { animation-delay: .24s; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .reveal { animation: none; } html { scroll-behavior: auto; } }
