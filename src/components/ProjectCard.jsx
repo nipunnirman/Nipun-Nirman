@@ -18,7 +18,7 @@ export const ProjectCard = ({ project, index }) => {
     : {};
 
   return (
-    <Wrapper {...wrapperProps} className="group block min-w-0">
+    <Wrapper {...wrapperProps} data-reveal style={{ '--d': `${(index % 3) * 110}ms` }} className="group block min-w-0">
       {/* Cover */}
       <div className="cover relative aspect-[16/10] overflow-hidden border border-white/10 group-hover:border-brand/60 transition-colors">
         <span className="cover-num absolute -right-2 -bottom-4 text-[9rem] select-none">{num}</span>

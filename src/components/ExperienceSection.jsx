@@ -2,7 +2,7 @@ import React from 'react';
 import { MapPin } from 'lucide-react';
 
 export const ExperienceCard = ({ experience, index }) => (
-  <article className="grid md:grid-cols-[160px_1fr_auto] gap-6 py-10 border-b border-white/10 last:border-0">
+  <article data-reveal className="grid md:grid-cols-[160px_1fr_auto] gap-6 py-10 border-b border-white/10 last:border-0">
     <div className="flex md:flex-col items-center md:items-start gap-5">
       <span className="font-display text-6xl text-brand leading-none">{String(index + 1).padStart(2, '0')}</span>
       {experience.logo && (
@@ -46,8 +46,8 @@ export const ExperienceSection = ({ experiences }) => (
   <section className="py-20 lg:py-24 px-6 lg:px-10 border-t border-white/5">
     <div className="max-w-7xl mx-auto">
       <div className="flex items-center gap-6 mb-4">
-        <h2 className="section-title whitespace-nowrap">Work Experience</h2>
-        <span className="flex-1 h-px bg-white/10" />
+        <h2 data-reveal="left" className="section-title whitespace-nowrap">Work Experience</h2>
+        <span className="flex-1 h-px bg-white/10" data-reveal="line" />
       </div>
       {experiences.map((exp, idx) => (
         <ExperienceCard key={idx} experience={exp} index={idx} />

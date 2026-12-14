@@ -1,17 +1,18 @@
 import React from 'react';
 import { Github, Linkedin, Mail, MapPin, Download, ArrowUpRight } from 'lucide-react';
 import cutout from '../assets/profile-cutout.webp';
+import { CountUp } from './CountUp';
 
 const cvUrl = `${import.meta.env.BASE_URL}nipun_nirman_rathnayaka.pdf`;
 
-const Stat = ({ value, label }) => (
+const Stat = ({ value, label, start }) => (
   <div className="flex items-center gap-5 py-4 border-b border-white/10 last:border-0">
-    <span className="font-display text-4xl lg:text-5xl text-brand w-20 leading-none">{value}</span>
+    <span className="font-display text-4xl lg:text-5xl text-brand w-20 leading-none tabular-nums"><CountUp value={value} start={start} /></span>
     <span className="eyebrow text-neutral-400 leading-snug">{label}</span>
   </div>
 );
 
-export const HeroSection = ({ stats }) => (
+export const HeroSection = ({ stats, loaded }) => (
   <section className="relative md:min-h-screen overflow-hidden grain bg-[#070707]">
     <div className="absolute inset-0 hero-glow" />
 
@@ -43,11 +44,11 @@ export const HeroSection = ({ stats }) => (
             Nipun<br />Nirman
           </h2>
           <p className="mt-5 text-brand font-semibold uppercase tracking-wide text-lg leading-snug">
-            Machine Learning Engineer &amp;<br />Full-Stack Developer
+            AI / ML &amp;<br />Full-Stack Engineer
           </p>
           <p className="mt-4 text-neutral-400 text-sm leading-relaxed max-w-sm">
             I build intelligent, scalable applications that solve real-world problems — from RAG systems
-            and ML models to production-ready web apps.
+            and ML models to production-ready web apps on the cloud (GCP).
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -93,9 +94,9 @@ export const HeroSection = ({ stats }) => (
             </p>
           </div>
           <div className="bg-black/40 backdrop-blur-sm px-5 border-l border-white/10">
-            <Stat value="50+" label={<>Projects<br />Completed</>} />
-            <Stat value={stats.certifications} label={<>Certifications<br />Earned</>} />
-            <Stat value={`0${stats.roles}`} label={<>AI Industry<br />Internship</>} />
+            <Stat start={loaded} value="50+" label={<>Projects<br />Completed</>} />
+            <Stat start={loaded} value={stats.certifications} label={<>Certifications<br />Earned</>} />
+            <Stat start={loaded} value={`0${stats.roles}`} label={<>AI Industry<br />Internship</>} />
           </div>
           <a
             href="#projects"

@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
+import { Preloader } from './components/Preloader';
+import { useScrollReveal } from './hooks/useScrollReveal';
 import { Navigation } from './components/Navigation';
 import { HeroSection } from './components/HeroSection';
 import { ExperienceSection } from './components/ExperienceSection';
@@ -18,12 +20,20 @@ import './App.css';
 function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [isChatOpen, setIsChatOpen] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const handleLoaded = useCallback(() => {
+    document.body.classList.add('loaded');
+    setLoaded(true);
+  }, []);
+  useScrollReveal(loaded);
 
   return (
     <div className="min-h-screen bg-[#050505] text-white">
+      <Preloader onDone={handleLoaded} />
       <Navigation activeSection={activeSection} setActiveSection={setActiveSection} />
       <div id="home">
         <HeroSection
+          loaded={loaded}
           stats={{
             projects: projectsData.length,
             certifications: certificationsData.length,

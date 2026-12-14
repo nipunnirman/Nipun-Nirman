@@ -29,8 +29,8 @@ export const Navigation = ({ activeSection, setActiveSection }) => {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10 py-4 flex items-center justify-between">
         <button onClick={() => go('Home')} className="text-left leading-tight">
-          <span className="eyebrow block text-brand font-semibold">ML Engineer</span>
-          <span className="eyebrow block text-neutral-300">Full-Stack Developer</span>
+          <span className="eyebrow block text-brand font-semibold">AI / ML Engineer</span>
+          <span className="eyebrow block text-neutral-300">Full-Stack Engineer</span>
         </button>
 
         <div className="hidden md:flex items-center gap-7">

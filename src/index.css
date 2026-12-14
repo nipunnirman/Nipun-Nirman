@@ -99,3 +99,50 @@ body {
 .reveal-3 { animation-delay: .24s; }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .reveal { animation: none; } html { scroll-behavior: auto; } }
+
+/* ---------- Loading & scroll animations ---------- */
+.preloader {
+  position: fixed; inset: 0; z-index: 100;
+  background: #050505;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .9s cubic-bezier(.76,0,.24,1);
+}
+.preloader--leave { transform: translateY(-100%); }
+.preloader-glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(45% 45% at 50% 50%, rgba(52,195,235,.16), transparent 70%);
+}
+.preloader-letter {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: letterUp .8s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.preloader-fade { opacity: 0; animation: fadeIn .8s ease .7s forwards; }
+@keyframes letterUp { to { transform: none; } }
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* Hero entrance waits for the preloader */
+.reveal { animation-play-state: paused; }
+body.loaded .reveal { animation-play-state: running; }
+.hero-word.reveal { animation-name: wordIn; animation-duration: 1.4s; }
+@keyframes wordIn {
+  from { opacity: 0; letter-spacing: .12em; filter: blur(8px); }
+  to { opacity: 1; letter-spacing: -0.01em; filter: none; }
+}
+
+/* Scroll reveal */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--d, 0ms);
+}
+[data-reveal="line"] { opacity: 1; transform: scaleX(0); transform-origin: left; transition: transform 1.2s cubic-bezier(.7,0,.2,1); }
+[data-reveal="left"] { transform: translateX(-40px); }
+[data-reveal="zoom"] { transform: scale(.94); }
+[data-reveal].in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal], [data-reveal="line"] { opacity: 1; transform: none; transition: none; }
+  .preloader-letter, .preloader-fade { animation: none; transform: none; opacity: 1; }
+}

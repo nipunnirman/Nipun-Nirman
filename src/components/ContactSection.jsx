@@ -13,7 +13,7 @@ export const ContactSection = () => (
   <section className="relative overflow-hidden py-20 lg:py-24 px-6 lg:px-10 border-t border-white/5">
     <div className="absolute -right-40 -bottom-40 w-[600px] h-[600px] rounded-full bg-brand/10 blur-3xl" aria-hidden="true" />
     <div className="relative max-w-7xl mx-auto grid lg:grid-cols-[1fr_1.1fr_1fr] gap-12 items-center">
-      <div>
+      <div data-reveal="left">
         <h2 className="font-display uppercase text-5xl md:text-6xl leading-[0.95]">
           Let's work<br />together <span className="text-brand text-3xl align-top">✦</span>
         </h2>
@@ -40,7 +40,7 @@ export const ContactSection = () => (
             </>
           );
           return (
-            <li key={label}>
+            <li key={label} data-reveal style={{ '--d': `${rows.findIndex((r) => r.label === label) * 90}ms` }}>
               {href ? (
                 <a
                   href={href}
@@ -59,7 +59,7 @@ export const ContactSection = () => (
       </ul>
 
       {/* Laptop mock */}
-      <div className="hidden lg:block" aria-hidden="true">
+      <div data-reveal="zoom" style={{ '--d': '200ms' }} className="hidden lg:block" aria-hidden="true">
         <div className="mx-auto w-full max-w-sm">
           <div className="rounded-t-lg border border-white/15 bg-[#0c0c0c] p-2">
             <div className="aspect-[16/10] rounded-sm bg-gradient-to-br from-[#141414] to-[#050505] relative overflow-hidden p-4">

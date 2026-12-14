@@ -10,8 +10,8 @@ export const ProjectsSection = ({ projects }) => {
     <section className="py-20 lg:py-24 px-6 lg:px-10 border-t border-white/5">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mb-10">
-          <h2 className="section-title whitespace-nowrap">Selected Projects</h2>
-          <span className="hidden sm:block flex-1 h-px bg-white/10" />
+          <h2 data-reveal="left" className="section-title whitespace-nowrap">Selected Projects</h2>
+          <span className="hidden sm:block flex-1 h-px bg-white/10" data-reveal="line" />
           {projects.length > 6 && (
             <button
               onClick={() => setShowAll(!showAll)}

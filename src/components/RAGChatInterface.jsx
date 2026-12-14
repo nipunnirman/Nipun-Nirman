@@ -32,6 +32,7 @@ Skills:
 Programming: ${skillsData.programming.join(', ')}
 Machine Learning: ${skillsData.ml.join(', ')}
 Frameworks: ${skillsData.frameworks.join(', ')}
+Cloud: ${skillsData.cloud.join(", ")}
 Tools: ${skillsData.tools.join(', ')}
 Databases: ${skillsData.databases.join(', ')}
 
