@@ -1,8 +1,16 @@
 export const certificationsData = [
-  'Microsoft Azure AI-900',
-  'Python – University of Moratuwa',
-  'Deep Learning With Python (LinkedIn)',
-  'AI Engineer - StemLink',
-  'LangGraph Essential – Python',
-  'NASA Space Apps Challenge: Hunting for Exoplanets with AI'
+  { name: 'Hult Prize', issuer: 'Hult Prize IIT', date: 'Mar 2026' },
+  { name: 'AI Engineer (AIE) | Graduate', issuer: 'STEM Link', date: 'Mar 2026' },
+  { name: 'Building Retrieval Augmented Generation (RAG) Workflows with Amazon OpenSearch Service', issuer: 'Amazon Web Services (AWS)', date: '' },
+  { name: 'LangGraph Essentials – Python', issuer: 'LangChain Academy', date: 'Nov 2025' },
+  { name: 'Deep Learning with Python: Hands-On Introduction to Deep Learning Models', issuer: 'LinkedIn', date: 'Nov 2025' },
+  { name: 'Astronomer Certification: DAG Authoring for Apache Airflow 3', issuer: 'Astronomer', date: 'Oct 2025' },
+  { name: 'NASA Space Apps Challenge 2025 – A World Away: Hunting for Exoplanets with AI', issuer: 'NASA', date: 'Oct 2025' },
+  { name: 'Learning Java 17', issuer: 'LinkedIn', date: 'Jul 2025' },
+  { name: 'Microsoft Certified: Azure AI Fundamentals (AI-900)', issuer: 'Microsoft', date: 'May 2025' },
+  { name: 'Programming with Python Professional Certificate', issuer: 'OpenEDG Python Institute', date: 'Apr 2025' },
+  { name: 'Python Object-Oriented Programming', issuer: 'LinkedIn', date: 'Apr 2025' },
+  { name: 'Level Up: Python', issuer: 'LinkedIn', date: 'Apr 2025' },
+  { name: 'Python Essential Training', issuer: 'LinkedIn', date: 'Apr 2025' },
+  { name: 'Introduction to Programming Using Python', issuer: 'University of Moratuwa', date: 'Jan 2025' },
 ];

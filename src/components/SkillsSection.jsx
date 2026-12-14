@@ -64,7 +64,7 @@ export const SkillsSection = ({ skills }) => {
         </div>
 
         {/* Quote panel */}
-        <div className="relative overflow-hidden bg-gradient-to-br from-[#b3121d] via-[#8f0f18] to-[#4a070c] px-8 lg:px-10 py-16 flex flex-col">
+        <div className="relative overflow-hidden bg-gradient-to-br from-[#1f9fc4] via-[#136c87] to-[#06303d] px-8 lg:px-10 py-16 flex flex-col">
           <span className="font-display text-7xl text-white/90 leading-none">“</span>
           <p className="mt-4 text-2xl leading-snug text-white font-light">
             Good AI is not just how accurate it is, but how well it works for real people.

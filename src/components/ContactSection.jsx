@@ -22,7 +22,7 @@ export const ContactSection = () => (
           intelligent that drives results.
         </p>
         <a href="mailto:nipunnirman999@gmail.com" className="mt-8 inline-flex items-center gap-3 group">
-          <span className="w-11 h-11 rounded-full border border-brand grid place-items-center group-hover:bg-brand transition-colors">
+          <span className="w-11 h-11 rounded-full border border-brand grid place-items-center group-hover:bg-brand group-hover:text-black transition-colors">
             <ArrowRight size={17} />
           </span>
           <span className="eyebrow text-brand font-semibold">Start a conversation</span>

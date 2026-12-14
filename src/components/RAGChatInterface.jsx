@@ -36,7 +36,7 @@ Tools: ${skillsData.tools.join(', ')}
 Databases: ${skillsData.databases.join(', ')}
 
 Certifications:
-${certificationsData.map(c => `- ${c}`).join('\n')}
+${certificationsData.map(c => `- ${c.name} (${c.issuer}${c.date ? ", " + c.date : ""})`).join('\n')}
 
 Be friendly, concise, and professional.`;
 
@@ -80,7 +80,7 @@ Be friendly, concise, and professional.`;
           {/* Header */}
           <div className="p-4 border-b border-gray-800 flex justify-between items-center">
             <div>
-              <h3 className="font-bold text-lg text-[#e1222f]">Ask About My Work</h3>
+              <h3 className="font-bold text-lg text-[#34c3eb]">Ask About My Work</h3>
               <p className="text-xs text-gray-500">Powered by RAG System</p>
             </div>
             <button
@@ -101,7 +101,7 @@ Be friendly, concise, and professional.`;
                 <div
                   className={`max-w-[80%] p-3 rounded-lg ${
                     msg.role === 'user'
-                      ? 'bg-[#e1222f]/20 border border-[#e1222f]/50'
+                      ? 'bg-[#34c3eb]/20 border border-[#34c3eb]/50'
                       : 'bg-gray-800/50 border border-gray-700'
                   }`}
                 >
@@ -119,7 +119,7 @@ Be friendly, concise, and professional.`;
                 <button
                   key={i}
                   onClick={() => setInput(q)}
-                  className="text-xs px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-full hover:border-[#e1222f]/50 transition-colors"
+                  className="text-xs px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-full hover:border-[#34c3eb]/50 transition-colors"
                 >
                   {q}
                 </button>
@@ -136,11 +136,11 @@ Be friendly, concise, and professional.`;
                 onChange={(e) => setInput(e.target.value)}
                 onKeyPress={(e) => e.key === 'Enter' && handleSend()}
                 placeholder="Ask about my projects..."
-                className="flex-1 bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:border-[#e1222f]/50 text-sm"
+                className="flex-1 bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:border-[#34c3eb]/50 text-sm"
               />
               <button
                 onClick={handleSend}
-                className="p-2 bg-[#e1222f]/20 border border-[#e1222f] rounded-lg hover:bg-[#e1222f]/30 transition-colors"
+                className="p-2 bg-[#34c3eb]/20 border border-[#34c3eb] rounded-lg hover:bg-[#34c3eb]/30 transition-colors"
               >
                 <Send size={20} />
               </button>

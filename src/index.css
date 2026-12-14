@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #e1222f;
-  --color-brand-dark: #8f0f18;
+  --color-brand: #34c3eb;
+  --color-brand-dark: #1a7f9c;
   --color-ink: #0a0a0a;
   --color-panel: #111111;
   --font-display: "Anton", "Bebas Neue", Impact, sans-serif;
@@ -39,7 +39,7 @@ body {
   font-family: var(--font-display);
   line-height: 0.82;
   letter-spacing: -0.01em;
-  background: linear-gradient(180deg, #e1222f 0%, #b3121d 55%, rgba(120, 8, 16, 0.15) 100%);
+  background: linear-gradient(180deg, #34c3eb 0%, #2499bd 55%, rgba(10, 70, 90, 0.15) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -48,8 +48,8 @@ body {
 
 .hero-glow {
   background:
-    radial-gradient(60% 55% at 55% 45%, rgba(225, 34, 47, 0.35), transparent 70%),
-    radial-gradient(40% 40% at 50% 100%, rgba(225, 34, 47, 0.18), transparent 70%);
+    radial-gradient(60% 55% at 55% 45%, rgba(52, 195, 235, 0.35), transparent 70%),
+    radial-gradient(40% 40% at 50% 100%, rgba(52, 195, 235, 0.18), transparent 70%);
 }
 
 .grain::after {
@@ -80,7 +80,7 @@ body {
 /* Project cover */
 .cover {
   background:
-    radial-gradient(80% 90% at 85% 20%, rgba(225, 34, 47, 0.45), transparent 60%),
+    radial-gradient(80% 90% at 85% 20%, rgba(52, 195, 235, 0.45), transparent 60%),
     linear-gradient(135deg, #161616, #0a0a0a);
 }
 .cover-num {
@@ -91,7 +91,7 @@ body {
 }
 
 /* Kept for the chat window */
-.glow-box { position: relative; background: #0a0a0a; border-radius: 10px; border: 1px solid #2a2a2a; box-shadow: 0 30px 80px -20px rgba(225,34,47,.35); }
+.glow-box { position: relative; background: #0a0a0a; border-radius: 10px; border: 1px solid #2a2a2a; box-shadow: 0 30px 80px -20px rgba(52, 195, 235,.35); }
 .glow-box-content { position: relative; background: #0a0a0a; border-radius: 10px; height: 100%; }
 
 .reveal { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }

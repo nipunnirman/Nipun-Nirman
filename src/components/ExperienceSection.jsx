@@ -2,8 +2,15 @@ import React from 'react';
 import { MapPin } from 'lucide-react';
 
 export const ExperienceCard = ({ experience, index }) => (
-  <article className="grid md:grid-cols-[120px_1fr_auto] gap-6 py-10 border-b border-white/10 last:border-0">
-    <span className="font-display text-6xl text-brand leading-none">{String(index + 1).padStart(2, '0')}</span>
+  <article className="grid md:grid-cols-[160px_1fr_auto] gap-6 py-10 border-b border-white/10 last:border-0">
+    <div className="flex md:flex-col items-center md:items-start gap-5">
+      <span className="font-display text-6xl text-brand leading-none">{String(index + 1).padStart(2, '0')}</span>
+      {experience.logo && (
+        <div className="bg-white rounded-md px-3 py-3 w-40 md:w-[140px] shadow-lg shadow-black/40">
+          <img src={experience.logo} alt={`${experience.company} logo`} className="w-full h-auto" />
+        </div>
+      )}
+    </div>
 
     <div>
       <h3 className="font-display uppercase text-3xl md:text-4xl leading-tight">{experience.role}</h3>

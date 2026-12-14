@@ -54,7 +54,7 @@ export const HeroSection = ({ stats }) => (
             <a
               href={cvUrl}
               download
-              className="inline-flex items-center gap-2 bg-brand hover:bg-[#c51b27] transition-colors px-5 py-3 text-xs font-semibold uppercase tracking-widest"
+              className="inline-flex items-center gap-2 bg-brand hover:bg-[#5fd3f2] text-black transition-colors px-5 py-3 text-xs font-semibold uppercase tracking-widest"
             >
               <Download size={15} /> Download CV
             </a>
