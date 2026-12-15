@@ -5,7 +5,7 @@ const categoryOf = (tech) => {
   const t = tech.join(' ').toLowerCase();
   if (t.includes('langgraph') || t.includes('chromadb') || t.includes('pinecone')) return 'AI / RAG System';
   if (t.includes('tensorflow') || t.includes('keras')) return 'Deep Learning App';
-  if (t.includes('xgboost')) return 'Machine Learning';
+  if (t.includes('xgboost') || t.includes('scikit-learn')) return 'Machine Learning';
   if (t.includes('spring boot')) return 'SaaS Platform';
   return 'Full-Stack Web App';
 };
@@ -27,7 +27,7 @@ export const ProjectCard = ({ project, index }) => {
             <span className="eyebrow text-neutral-400">{categoryOf(project.tech)}</span>
             {project.link && (
               <span className="eyebrow text-brand flex items-center gap-1">
-                Live <ArrowUpRight size={12} />
+                {project.link.includes('github.com') ? 'Code' : 'Live'} <ArrowUpRight size={12} />
               </span>
             )}
           </div>

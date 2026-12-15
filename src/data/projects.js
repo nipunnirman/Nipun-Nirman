@@ -11,6 +11,16 @@ export const projectsData = [
     link: 'https://al-bio-question-answer-resource-boo.vercel.app'
   },
   {
+    title: 'Multi-Agent RAG Knowledge Management System',
+    description: 'Production-ready knowledge management system where users upload PDFs, index them into Pinecone, and get answers through a collaborative LangGraph multi-agent RAG workflow.',
+    highlights: [
+      'LangGraph workflow of Retrieval, Summarization and Verification agents that cross-checks drafts against context to remove hallucinations.',
+      'Asynchronous FastAPI backend with /index-pdf and /qa endpoints for PDF ingestion and question answering, managed with uv.',
+      'Responsive React + TypeScript chat interface with citation rendering and Framer Motion animations.'
+    ],
+    tech: ['Python', 'FastAPI', 'LangChain', 'LangGraph', 'OpenAI', 'Pinecone', 'React', 'TypeScript', 'Framer Motion']
+  },
+  {
     title: 'Astrosera — Astronomy Learning Platform',
     description: 'A hybrid Retrieval-Augmented Generation (RAG) system integrating 6+ NASA APIs for real-time space data access alongside a historical knowledge base.',
     highlights: [
@@ -32,13 +42,24 @@ export const projectsData = [
   },
   {
     title: 'Exoplanet Discovery using Kepler Data',
-    description: 'ML model predicting exoplanet candidates from NASA Kepler telescope data with interactive Streamlit application.',
+    description: 'XGBoost model trained on NASA Kepler Objects of Interest (KOI) data that predicts whether a detected signal is a real exoplanet or a false positive, with an interactive Streamlit app for real-time probability scores.',
     highlights: [
-      'XGBoost binary classification on 15 astrophysical features',
-      'SHAP explainability integration',
-      'Real-time probability predictions'
+      'Binary XGBoost classifier on 15 astrophysical and false-positive-flag features (orbital period, transit depth, planetary radius, SNR, stellar properties).',
+      'Evaluated with ROC-AUC, PR-AUC, precision and recall, with scientific preprocessing and feature scaling.',
+      'SHAP explainability visualises each feature\'s impact; built for the 2025 NASA Space Apps Challenge.'
     ],
-    tech: ['Python', 'XGBoost', 'Streamlit', 'Scikit-Learn', 'SHAP']
+    tech: ['Python', 'XGBoost', 'Scikit-Learn', 'Pandas', 'SHAP', 'Streamlit']
+  },
+  {
+    title: 'Ad Classification & Recommendation System (Research FYP)',
+    description: 'Smart billboard advertisement system for shopping malls that classifies ads with machine learning and recommends the best-fit ad for target demographics and real-time weather.',
+    highlights: [
+      'Random Forest classifier predicts target age group, gender, mood and weather categories for new ad titles.',
+      'Recommendation engine scores stored ads against each target profile (0–4 match score) and rotates the best fit every 3 seconds.',
+      'Live weather integration via the OpenWeatherMap API, with modular classifier, weather and recommendation services over a CSV ad database.'
+    ],
+    tech: ['Python', 'Scikit-Learn', 'Random Forest', 'Pandas', 'OpenWeatherMap API'],
+    link: 'https://github.com/nipunnirman/Research-FYP'
   },
   {
     title: 'Cricket Toss Analysis & Win Prediction System',
@@ -62,14 +83,14 @@ export const projectsData = [
     tech: ['React', 'CSS', 'JavaScript', 'PHP']
   },
   {
-    title: 'OralScan AI – Deep Learning Diagnostic Tool',
-    description: 'Full-Stack web application leveraging a custom Convolutional Neural Network (CNN) to calculate oral cancer risk probabilities from patient images.',
+    title: 'OralScan AI – Oral Cancer Detector',
+    description: 'Full-stack deep learning web app that assesses oral cancer risk from images, using a custom CNN served through a high-performance FastAPI backend and a responsive glassmorphic React UI.',
     highlights: [
-      'High-performance RESTful Python backend using FastAPI for rapid inference with TensorFlow/Keras.',
-      'Premium glassmorphic UI using React and Vite with live webcam capture and real-time SVG risk visualizations.',
-      'Split-deployment architecture with ML backend on Render and frontend on Vercel.'
+      'Custom TensorFlow/Keras CNN analyses oral images and returns a cancer probability score, with Pillow and NumPy preprocessing.',
+      'Live webcam/mobile camera capture and drag-and-drop upload (JPG, PNG, WEBP) with an animated SVG risk gauge.',
+      'Split deployment: TensorFlow API on Render and Vite frontend on Vercel, with a vercel.json rewrite proxying /api/* to avoid CORS and serverless size limits.'
     ],
-    tech: ['Python', 'FastAPI', 'TensorFlow', 'Keras', 'React', 'Vite'],
+    tech: ['Python', 'TensorFlow', 'Keras', 'FastAPI', 'React', 'Vite', 'NumPy', 'Render', 'Vercel'],
     link: 'https://oral-cancer-detector-cnn-deep-learn.vercel.app'
   },
   {
